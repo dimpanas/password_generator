@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="el">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafePass | Code Generator</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2>🔐 Code Generator</h2>
+
+      <form action="/generate" method="get" novalidate>
+        <div class="form-group">
+          <label for="length">Code Length (1-50):</label>
+          <input
+            type="number"
+            name="length"
+            id="length"
+            min="1"
+            max="50"
+            value="{{ length if length else '' }}"
+            placeholder="e.g. 12"
+            required
+          />
+        </div>
+        <button type="submit">Create a Password</button>
+      </form>
+
+      <div class="result-container">
+        <label>Your Password:</label>
+        <input
+          type="text"
+          readonly
+          value="{{ password if password else '' }}"
+          placeholder="It will appear here..."
+        />
+      </div>
+
+      {% if error %}
+      <div class="error-msg">⚠️ {{ error }}</div>
+      {% endif %}
+
+      <p
+        class="subtitle"
+        style="margin-top: 20px; font-size: 0.8rem; color: #64748b"
+      >
+        Uses: A-Z, a-z, 0-9 and Symbols
+      </p>
+    </div>
+  </body>
+</html>
